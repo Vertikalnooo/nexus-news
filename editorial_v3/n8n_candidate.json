@@ -1,0 +1,225 @@
+{
+  "name": "NEXUS v3 — candidate, manual draft only",
+  "nodes": [
+    {
+      "name": "Manual Trigger",
+      "id": "manual-trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Pending drafts",
+      "id": "pending-drafts",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_editorial_v3.pending()",
+        "options": {}
+      }
+    },
+    {
+      "name": "One at a time",
+      "id": "one-at-a-time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      }
+    },
+    {
+      "name": "Prepare request",
+      "id": "prepare-request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        120
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const {source_url,original_title}=$json; if (!source_url || !original_title || original_title.length>500) throw new Error('Bad draft'); const id='nexusv3_'+Date.now()+'_'+$execution.id+'_'+$itemIndex; return {json:{source_url,original_title,id}};"
+      }
+    },
+    {
+      "name": "Google Translate",
+      "id": "google-translate",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://script.google.com/macros/s/REPLACE_WITH_EXISTING_DEPLOYMENT/exec",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {id:$json.id,timestamp:Date.now(),text:$json.original_title} }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "name": "Verify response",
+      "id": "verify-response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        120
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const prev=$('Prepare request').item.json; const a=$json; if(a.ok!==true||a.id!==prev.id||a.original_title!==prev.original_title||a.provider!=='google_apps_script_languageapp'||a.review_required!==true||a.sent!==false||a.publication_enabled!==false||typeof a.translated_title!=='string'||a.translated_title.length>1000||!/[А-Яа-яЁё]/.test(a.translated_title)) throw new Error('Translation rejected'); return {json:{...prev,translated_title:a.translated_title}};"
+      }
+    },
+    {
+      "name": "Store held draft",
+      "id": "store-held-draft",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1320,
+        120
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT nexus_editorial_v3.store_translation($1,$2,$3,$4) AS inserted",
+        "options": {
+          "queryReplacement": "={{ [$json.source_url,$json.id,$json.original_title,$json.translated_title] }}"
+        }
+      }
+    },
+    {
+      "name": "Wait 22 seconds",
+      "id": "wait-22-seconds",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        120
+      ],
+      "parameters": {
+        "amount": 22,
+        "unit": "seconds"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Pending drafts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pending drafts": {
+      "main": [
+        [
+          {
+            "node": "One at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare request": {
+      "main": [
+        [
+          {
+            "node": "Google Translate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Translate": {
+      "main": [
+        [
+          {
+            "node": "Verify response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify response": {
+      "main": [
+        [
+          {
+            "node": "Store held draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store held draft": {
+      "main": [
+        [
+          {
+            "node": "Wait 22 seconds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 22 seconds": {
+      "main": [
+        [
+          {
+            "node": "One at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One at a time": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Prepare request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveExecutionProgress": false
+  }
+}

@@ -1,0 +1,350 @@
+crypto	quantum-resistant	устойчив|квантов|атак
+crypto	blockchain	блокчейн
+crypto	bitcoin	биткоин|bitcoin
+crypto	ethereum	эфириум|ethereum
+crypto	smart contract	смарт-контракт
+crypto	proof of stake	доказательство доли|proof-of-stake
+crypto	proof of work	доказательство работы|proof-of-work
+crypto	staking	стейкинг
+crypto	restaking	рестейкинг
+crypto	liquid staking	ликвидный стейкинг
+crypto	mining	майнинг
+crypto	hash rate	хешрейт
+crypto	block reward	награда за блок
+crypto	halving	халвинг
+crypto	wallet	кошел
+crypto	cold wallet	холодн|кошел
+crypto	hot wallet	горяч|кошел
+crypto	private key	закрыт|ключ
+crypto	public key	открыт|ключ
+crypto	seed phrase	сид-фраз
+crypto	stablecoin	стейблкоин
+crypto	depeg	отклонен|привязк
+crypto	tokenization	токенизац
+crypto	token unlock	разблокиров|токен
+crypto	circulating supply	обращен|предложен
+crypto	total supply	общее предложен
+crypto	maximum supply	максимальн|предложен
+crypto	market capitalization	рыночн|капитализац
+crypto	fully diluted valuation	полностью разводн|оценк
+crypto	decentralized finance	децентрализованн|финанс
+crypto	defi lending	defi|кредитован
+crypto	decentralized exchange	децентрализованн|бирж
+crypto	centralized exchange	централизованн|бирж
+crypto	liquidity pool	пул ликвидности
+crypto	yield farming	доходн|ферм
+crypto	impermanent loss	непостоянн|потер
+crypto	total value locked	заблокированн|стоимост
+crypto	automated market maker	автоматизированн|маркет-мейкер
+crypto	layer 1	перв|уров
+crypto	layer 2	втор|уров
+crypto	rollup	роллап
+crypto	zero-knowledge proof	доказательство с нулевым разглашением
+crypto	bridge	мост
+crypto	cross-chain	межсет
+crypto	network upgrade	обновлен|сет
+crypto	hard fork	хардфорк
+crypto	soft fork	софтфорк
+crypto	gas fee	комисси|газ
+crypto	transaction fee	комисси|транзакц
+crypto	on-chain	ончейн|в блокчейн
+crypto	off-chain	оффчейн|вне блокчейн
+crypto	airdrop	аирдроп|эйрдроп
+crypto	governance token	токен управлен
+crypto	meme coin	мемкоин
+crypto	crypto custody	хранен|крипто
+crypto	spot bitcoin etf	спотов|биткоин|etf
+crypto	exchange-traded fund	биржев|фонд
+crypto	perpetual futures	бессрочн|фьючерс
+crypto	funding rate	ставк|финансирован
+crypto	open interest	открыт|интерес
+crypto	liquidation	ликвидац
+crypto	margin call	маржин-колл
+crypto	short squeeze	шорт-сквиз
+crypto	long squeeze	лонг-сквиз
+crypto	order book	стакан|ордер
+crypto	market maker	маркет-мейкер
+crypto	whale	кит
+crypto	51% attack	атак|51
+crypto	double spending	двойн|расход
+crypto	crypto exchange	криптобирж
+economy	federal reserve board	совет управляющих фрс
+economy	federal reserve	фрс|федеральн|резерв
+economy	federal open market committee	комитет|открыт|рынк
+economy	basis points	базисн|пункт
+economy	interest rate	процентн|ставк
+economy	policy rate	ключев|ставк
+economy	federal funds rate	ставк|федеральн|фонд
+economy	rate cut	снижен|ставк
+economy	rate hike	повышен|ставк
+economy	monetary policy	денежно-кредитн|политик
+economy	fiscal policy	бюджетно-налогов|политик
+economy	quantitative easing	количественн|смягчен
+economy	quantitative tightening	количественн|ужесточен
+economy	inflation	инфляц
+economy	core inflation	базов|инфляц
+economy	deflation	дефляц
+economy	disinflation	замедлен|инфляц
+economy	stagflation	стагфляц
+economy	consumer price index	индекс потребительских цен
+economy	producer price index	индекс цен производителей
+economy	personal consumption expenditures	личн|потребительск|расход
+economy	gross domestic product	валов|внутренн|продукт
+economy	recession	рецесси
+economy	soft landing	мягк|посадк
+economy	hard landing	жестк|посадк
+economy	unemployment rate	уров|безработиц
+economy	jobless claims	заявк|пособ|безработиц
+economy	nonfarm payrolls	занятост|несельскохозяйствен
+economy	labor force	рабоч|сил
+economy	wage growth	рост|зарплат
+economy	retail sales	розничн|продаж
+economy	industrial production	промышленн|производств
+economy	purchasing managers index	индекс|делов|активност
+economy	consumer confidence	потребительск|довер
+economy	yield curve	крив|доходност
+economy	bond yield	доходност|облигац
+economy	treasury bill	казначейск|вексел
+economy	treasury bond	казначейск|облигац
+economy	sovereign debt	суверенн|долг
+economy	debt ceiling	потолок|долг
+economy	budget deficit	бюджетн|дефицит
+economy	budget surplus	бюджетн|профицит
+economy	trade deficit	торгов|дефицит
+economy	trade surplus	торгов|профицит
+economy	current account	текущ|счет
+economy	balance of payments	платежн|баланс
+economy	foreign exchange reserves	валютн|резерв
+economy	exchange rate	обменн|курс
+economy	capital controls	контрол|капитал
+economy	capital flight	отток|капитал
+economy	foreign direct investment	прям|иностранн|инвести
+economy	real interest rate	реальн|процентн|ставк
+economy	nominal interest rate	номинальн|ставк
+economy	inflation expectations	инфляционн|ожидан
+economy	forward guidance	ориентир|денежно-кредитн
+economy	central bank	центральн|банк
+economy	discount rate	учетн|ставк
+economy	balance sheet	баланс
+economy	reserve requirement	резервн|требован
+economy	regulatory capital	регуляторн|капитал
+economy	capital adequacy	достаточност|капитал
+economy	risk-weighted assets	актив|взвешен|риск
+economy	stress test	стресс-тест
+economy	enforcement actions	мер|надзорн|реагирован
+economy	banking license	банковск|лицензи
+economy	national bank charter	национальн|банковск|лицензи
+economy	deposit insurance	страхован|вклад
+economy	bank run	массов|снят|вклад
+economy	credit crunch	кредитн|сжат
+economy	money supply	денежн|масс
+business	tariffs	пошлин
+business	free trade agreement	соглашен|свободн|торговл
+business	trade deal	торгов|соглашен
+business	import duty	импортн|пошлин
+business	export controls	экспортн|контрол
+business	supply chain	цепочк|поставок
+business	reshoring	возврат|производств
+business	nearshoring	перенос|производств
+business	revenue	выручк
+business	net income	чист|прибыл
+business	gross profit	валов|прибыл
+business	operating income	операционн|прибыл
+business	earnings per share	прибыл|акци
+business	gross margin	валов|марж
+business	operating margin	операционн|марж
+business	free cash flow	свободн|денежн|поток
+business	capital expenditure	капитальн|затрат
+business	operating expense	операционн|расход
+business	working capital	оборотн|капитал
+business	depreciation	амортизац
+business	amortization	амортизац
+business	asset impairment	обесценен|актив
+business	goodwill	гудвил|делов|репутац
+business	liabilities	обязательств
+business	equity	капитал
+business	share buyback	обратн|выкуп|акци
+business	dividend	дивиденд
+business	stock split	дроблен|акци
+business	initial public offering	первичн|размещен|акци
+business	secondary offering	вторичн|размещен
+business	merger	слиян
+business	acquisition	поглощен|приобретен
+business	hostile takeover	враждебн|поглощен
+business	leveraged buyout	выкуп|заемн
+business	private equity	прям|инвести
+business	venture capital	венчурн|капитал
+business	seed round	посевн|раунд
+business	funding round	раунд|финансирован
+business	valuation	оценк|стоимост
+business	bankruptcy	банкротств
+business	insolvency	неплатежеспособност
+business	restructuring	реструктуризац
+business	credit rating	кредитн|рейтинг
+business	default	дефолт
+business	debt refinancing	рефинансирован|долг
+business	bond issuance	выпуск|облигац
+business	credit spread	кредитн|спред
+business	hedge fund	хедж-фонд
+business	mutual fund	взаимн|фонд
+business	index fund	индексн|фонд
+business	pension fund	пенсионн|фонд
+business	market share	дол|рынк
+business	profit warning	предупрежден|прибыл
+business	earnings guidance	прогноз|прибыл
+business	quarterly results	квартальн|результат
+business	annual report	годов|отчет
+business	fiscal year	финансов|год
+business	year over year	годов|выражен
+business	quarter over quarter	квартал|квартал
+business	layoffs	сокращен|сотрудник
+business	workforce	рабоч|сил
+business	strike action	забастовк
+business	collective bargaining	коллективн|переговор
+business	antitrust	антимонопольн
+business	settlement	урегулирован|соглашен
+business	class action	коллективн|иск
+business	shareholder	акционер
+business	board of directors	совет директоров
+business	chief executive officer	генеральн|директор
+business	chief financial officer	финансов|директор
+world	ceasefire	прекращен|огн
+world	peace agreement	мирн|соглашен
+world	peace talks	мирн|переговор
+world	diplomatic relations	дипломатическ|отношен
+world	embassy	посольств
+world	consulate	консульств
+world	ambassador	посол
+world	sanctions	санкци
+world	arms embargo	эмбарго|оруж
+world	trade embargo	торгов|эмбарго
+world	security council	совет безопасност
+world	general assembly	генеральн|ассамбле
+world	united nations	оон|организац|объединенн|наци
+world	peacekeeper	миротвор
+world	humanitarian aid	гуманитарн|помощ
+world	humanitarian corridor	гуманитарн|коридор
+world	refugee	бежен
+world	asylum seeker	ищущ|убежищ
+world	displaced persons	перемещенн|лиц
+world	evacuation	эвакуац
+world	state of emergency	чрезвычайн|положен
+world	martial law	военн|положен
+world	election commission	избирательн|комисси
+world	parliamentary election	парламентск|выбор
+world	presidential election	президентск|выбор
+world	runoff election	втор|тур
+world	voter turnout	явк
+world	coalition government	коалиционн|правительств
+world	vote of no confidence	вотум|недовери
+world	motion of censure	вотум|порицан
+world	legislature	законодательн|орган
+world	bill	законопроект
+world	veto	вето
+world	ratification	ратификац
+world	treaty	договор
+world	extradition	экстрадиц
+world	indictment	обвинительн|заключен
+world	plea deal	сделк|следств
+world	supreme court	верховн|суд
+world	appeals court	апелляционн|суд
+world	injunction	судебн|запрет
+world	legal challenge	судебн|оспариван
+world	sovereignty	суверенитет
+world	territorial integrity	территориальн|целостност
+world	bilateral talks	двусторонн|переговор
+world	multilateral agreement	многосторонн|соглашен
+world	diplomatic summit	дипломатическ|саммит
+world	international law	международн|прав
+world	trade bloc	торгов|блок
+world	border crossing	пересечен|границ
+world	power grid	электросет
+world	power outage	отключен|электроэнерги
+world	blackout	отключен|электроэнерги
+world	disaster relief	помощ|стихийн|бедств
+world	earthquake	землетрясен
+world	flooding	наводнен
+world	wildfire	лесн|пожар
+world	drought	засух
+world	carbon emissions	выброс|углерод
+world	climate change	изменен|климат
+world	renewable energy	возобновляем|энерги
+world	energy security	энергетическ|безопасност
+world	crude oil	сыр|нефт
+world	liquefied natural gas	сжиженн|природн|газ
+world	nuclear power	атомн|энерг
+world	public health	общественн|здоров
+world	conflict resolution	урегулирован|конфликт
+world	press freedom	свобод|пресс
+world	human rights	прав|человек
+world	foreign minister	министр|иностранн|дел
+tech	artificial intelligence	искусственн|интеллект
+tech	generative ai	генеративн|ии
+tech	large language model	больш|языков|модел
+tech	machine learning	машинн|обучен
+tech	deep learning	глубок|обучен
+tech	neural network	нейронн|сет
+tech	foundation model	базов|модел
+tech	model training	обучен|модел
+tech	fine-tuning	дообучен
+tech	inference	инференс|вывод
+tech	reinforcement learning	обучен|подкреплен
+tech	retrieval augmented generation	генерац|поиск
+tech	context window	контекстн|окн
+tech	token limit	лимит|токен
+tech	hallucination	галлюцинац
+tech	benchmark	бенчмарк|тест
+tech	computer vision	компьютерн|зрен
+tech	natural language processing	обработк|естественн|язык
+tech	speech recognition	распознаван|реч
+tech	text to speech	синтез|реч
+tech	open source	открыт|код
+tech	source code	исходн|код
+tech	software update	обновлен|программ
+tech	security patch	исправлен|безопасност
+tech	vulnerability	уязвимост
+tech	zero-day	нулев|дн
+tech	data breach	утечк|данн
+tech	ransomware	вымогател
+tech	phishing	фишинг
+tech	malware	вредоносн|программ
+tech	cyberattack	кибератак
+tech	cybersecurity	кибербезопасност
+tech	end-to-end encryption	сквозн|шифрован
+tech	multi-factor authentication	многофакторн|аутентификац
+tech	access control	контрол|доступ
+tech	identity verification	проверк|личност
+tech	data center	центр|обработк|данн
+tech	cloud computing	облачн|вычислен
+tech	edge computing	периферийн|вычислен
+tech	graphics processing unit	графическ|процессор
+tech	central processing unit	центральн|процессор
+tech	semiconductor	полупроводник
+tech	chip fabrication	производств|чип
+tech	chip design	проектирован|чип
+tech	foundry	контрактн|производств
+tech	wafer	полупроводников|пластин
+tech	process node	техпроцесс
+tech	high bandwidth memory	памят|высок|пропускн
+tech	quantum computing	квантов|вычислен
+tech	quantum computer	квантов|компьютер
+tech	quantum error correction	квантов|коррекц|ошиб
+tech	post-quantum cryptography	постквантов|криптографи
+tech	autonomous vehicle	беспилотн|автомобил
+tech	robotics	робототехник
+tech	satellite internet	спутников|интернет
+tech	low earth orbit	низк|околоземн|орбит
+tech	launch vehicle	ракет|носител
+tech	space station	космическ|станци
+tech	virtual reality	виртуальн|реальност
+tech	augmented reality	дополненн|реальност
+tech	mixed reality	смешанн|реальност
+tech	application programming interface	интерфейс|программирован
+tech	rate limit	ограничен|частот
+tech	latency	задержк
+tech	throughput	пропускн|способност
+tech	load balancing	балансировк|нагруз
+tech	failover	аварийн|переключен
+tech	database	баз|данн
+tech	backup	резервн|копи
+tech	data privacy	конфиденциальност|данн
