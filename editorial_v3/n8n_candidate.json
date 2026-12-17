@@ -52,7 +52,7 @@
       ],
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const {source_url,original_title}=$json; if (!source_url || !original_title || original_title.length>500) throw new Error('Bad draft'); const id='nexusv3_'+Date.now()+'_'+$execution.id+'_'+$itemIndex; return {json:{source_url,original_title,id}};"
+        "jsCode": "// n8n Code node, one item. No external modules, env access, or network.\nconst {source_url, original_title} = $json;\nconst bad = /[<>\\u0000-\\u001f\\u007f\\u202a-\\u202e\\u2066-\\u2069]/u;\nif (typeof source_url !== 'string' || !/^https?:\\/\\/[^\\s]+$/i.test(source_url)\n    || typeof original_title !== 'string' || !original_title.trim()\n    || original_title.length > 500 || bad.test(original_title)\n    || /ZXNEXUS/i.test(original_title)) throw new Error('Bad draft');\nconst known = 'BTC ETH SOL BNB XRP ADA DOGE DOT AVAX LINK LTC BCH XMR ZEC USDT USDC DAI TON SUI AAVE UNI NEAR ATOM NVDA AAPL MSFT TSLA AMZN GOOGL META SPY QQQ IBIT'.split(' ').sort((a,b)=>b.length-a.length);\nconst ticker = new RegExp('(?<![\\\\p{L}\\\\p{N}_$])(?:\\\\$[A-Z][A-Z0-9]{0,9}|[A-Z][A-Z0-9]{1,9}/[A-Z][A-Z0-9]{1,9}|'+known.join('|')+')(?![\\\\p{L}\\\\p{N}_])','gu');\nconst markers=[];\nconst protected_title=original_title.replace(ticker,value=>{\n  const n=markers.length;\n  if(n>=676) throw new Error('Too many markers');\n  const marker='ZXNEXUS'+String.fromCharCode(65+Math.floor(n/26))+String.fromCharCode(65+n%26)+'XZ';\n  markers.push({marker,value}); return marker;\n});\nif(protected_title.length>500) throw new Error('Protected title exceeds gateway limit');\nconst id='nexusv3_'+Date.now()+'_'+$execution.id+'_'+$itemIndex;\nif(!/^[A-Za-z0-9_-]{20,80}$/.test(id)) throw new Error('Invalid request ID');\nreturn {json:{source_url,original_title,protected_title,markers,id}};\n"
       }
     },
     {
@@ -71,7 +71,7 @@
         "genericAuthType": "httpCustomAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ {id:$json.id,timestamp:Date.now(),text:$json.original_title} }}",
+        "jsonBody": "={{ {id:$json.id,timestamp:Date.now(),text:$json.protected_title} }}",
         "options": {
           "timeout": 30000
         }
@@ -88,7 +88,7 @@
       ],
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const prev=$('Prepare request').item.json; const a=$json; if(a.ok!==true||a.id!==prev.id||a.original_title!==prev.original_title||a.provider!=='google_apps_script_languageapp'||a.review_required!==true||a.sent!==false||a.publication_enabled!==false||typeof a.translated_title!=='string'||a.translated_title.length>1000||!/[А-Яа-яЁё]/.test(a.translated_title)) throw new Error('Translation rejected'); return {json:{...prev,translated_title:a.translated_title}};"
+        "jsCode": "// n8n Code node, one item. Validate provider contract before restoring ticker markers.\nconst prev=$('Prepare request').item.json;\nconst a=$json;\nconst bad=/[<>\\u0000-\\u001f\\u007f\\u202a-\\u202e\\u2066-\\u2069]/u;\nif(a.ok!==true||a.id!==prev.id||a.original_title!==prev.protected_title\n  ||a.provider!=='google_apps_script_languageapp'||a.review_required!==true\n  ||a.sent!==false||a.publication_enabled!==false||typeof a.translated_title!=='string'\n  ||a.translated_title.length>1000||bad.test(a.translated_title)||!/[А-Яа-яЁё]/.test(a.translated_title))\n  throw new Error('Translation rejected');\nconst markers=new Map(prev.markers.map(x=>[x.marker,x.value]));\nconst counts=new Map();\nconst translated_title=a.translated_title.replace(/ZXNEXUS[A-Z]{2}XZ/g,m=>{\n  if(!markers.has(m)) throw new Error('Unknown ticker marker');\n  counts.set(m,(counts.get(m)||0)+1);\n  return markers.get(m);\n});\nif([...markers.keys()].some(m=>counts.get(m)!==1)||/ZXNEXUS/i.test(translated_title)) throw new Error('Ticker marker changed or duplicated');\nconst known='BTC ETH SOL BNB XRP ADA DOGE DOT AVAX LINK LTC BCH XMR ZEC USDT USDC DAI TON SUI AAVE UNI NEAR ATOM NVDA AAPL MSFT TSLA AMZN GOOGL META SPY QQQ IBIT'.split(' ').sort((a,b)=>b.length-a.length);\nconst tickers=s=>(s.match(new RegExp('(?<![\\\\p{L}\\\\p{N}_$])(?:\\\\$[A-Z][A-Z0-9]{0,9}|[A-Z][A-Z0-9]{1,9}/[A-Z][A-Z0-9]{1,9}|'+known.join('|')+')(?![\\\\p{L}\\\\p{N}_])','gu'))||[]).sort();\nif(JSON.stringify(tickers(prev.original_title))!==JSON.stringify(tickers(translated_title))) throw new Error('Ticker substitution or insertion');\n// Strict literal digits, currency and percentage markers; formatting changes may be rejected.\n// Exclude tickers containing digits: their integrity was verified above.\nconst numeric=s=>(s.replace(new RegExp('(?<![\\\\p{L}\\\\p{N}_$])(?:\\\\$[A-Z][A-Z0-9]{0,9}|[A-Z][A-Z0-9]{1,9}/[A-Z][A-Z0-9]{1,9}|'+known.join('|')+')(?![\\\\p{L}\\\\p{N}_])','gu'),'').match(/[+−-]?\\s*[$€£]?\\s*\\d+(?:[.,]\\d+)*(?:\\s*%)?/g)||[]).map(x=>x.replace(/\\s/g,'').replace(/−/g,'-'));\nif(JSON.stringify(numeric(prev.original_title))!==JSON.stringify(numeric(translated_title))) throw new Error('Numeric or currency mismatch');\nif(translated_title.length>1000||bad.test(translated_title)) throw new Error('Restored title rejected');\n// No publication path; the SQL function pins HOLD and does not change originals.\nreturn {json:{source_url:prev.source_url,original_title:prev.original_title,id:prev.id,translated_title}};\n"
       }
     },
     {
@@ -119,7 +119,8 @@
       ],
       "parameters": {
         "amount": 22,
-        "unit": "seconds"
+        "unit": "seconds",
+        "resume": "timeInterval"
       }
     }
   ],
